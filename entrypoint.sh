@@ -54,8 +54,9 @@ fi
 
 TFSEC_ARGS_OPTION=()
 if [ -n "${INPUT_TFSEC_ARGS}" ]; then
-  while IFS= read -r -d '' t; do TFSEC_ARGS_OPTION+=("$t"); done \
-    < <(printf '%s' "${INPUT_TFSEC_ARGS}" | xargs printf '%s\0')
+  # Same whitespace split and glob as upstream's unquoted ${TFSEC_ARGS_OPTION}; nothing is evaluated.
+  # shellcheck disable=SC2206
+  TFSEC_ARGS_OPTION=(${INPUT_TFSEC_ARGS})
 fi
 
 TFSEC_FORMAT_OPTION="json"
